@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Max App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        #app-icon {
+            width: 150px;
+            height: 150px;
+            border: 1px solid #ddd;
+            margin: 20px 0;
+            object-fit: contain;
+            background-color: white;
+        }
+        button {
+            padding: 12px 20px;
+            background: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            margin: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 80%;
+            max-width: 300px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ПУСТЫШКА</h1>
+        
+        <img id="app-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIiBmaWxsPSIjZmZkODMwIi8+PGNpcmNsZSBjeD0iMzUiIGN5PSI0MCIgcj0iNSIgZmlsbD0iIzAwMCIvPjxjaXJjbGUgY3g9IjY1IiBjeT0iNDAiIHI9IjUiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMzAgNjUgUTUwIDgwIDcwIDY1IiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==" alt="App Icon">
+        
+        <input type="file" id="image-upload" accept="image/png, image/jpeg" style="display: none;">
+        <button onclick="document.getElementById('image-upload').click()">Сменить картинку</button>
+        
+        <button onclick="downloadApp()">Скачать приложение</button>
+        
+        <div style="margin-top: 20px;">
+            <p>Или скачайте по прямой ссылке:</p>
+            <a href="https://example.com/dummy_app.apk" download style="color: #4285f4; text-decoration: none;">Скачать APK</a>
+        </div>
+    </div>
+
+    <script>
+        // Смена картинки
+        document.getElementById('image-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            if (!file.type.match('image.*')) {
+                alert('Пожалуйста, выберите файл изображения (PNG/JPEG)');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.getElementById('app-icon').src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Скачивание приложения
+        function downloadApp() {
+            // Создаем временную ссылку для скачивания
+            const link = document.createElement('a');
+            
+            // Замените эту ссылку на реальную ссылку к вашему APK-файлу
+            link.href = 'https://example.com/dummy_app.apk';
+            link.download = 'dummy_app.apk';
+            
+            // Для мобильных устройств
+            if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+                window.open(link.href, '_blank');
+            } else {
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+        
+        // Автоматическая загрузка при открытии на телефоне (опционально)
+        if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+            setTimeout(() => {
+                if(confirm("Хотите скачать приложение сейчас?")) {
+                    downloadApp();
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
